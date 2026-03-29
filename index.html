@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProCall | Secure Video Conferencing</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PeerJS Library -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body class="light-mode">
+
+    <!-- Login / ID Setup Section -->
+    <div id="setup-container" class="overlay">
+        <div class="setup-box">
+            <h1>ProCall</h1>
+            <p>Enter an ID to start or join a call</p>
+            <div class="input-group">
+                <input type="text" id="peer-id-input" placeholder="Enter Your Unique ID...">
+                <button id="set-id-btn">Set My ID</button>
+            </div>
+            <div class="divider">OR</div>
+            <div class="input-group">
+                <input type="text" id="remote-id-input" placeholder="Enter Friend's ID...">
+                <button id="call-btn" class="primary-btn">Start Video Call</button>
+            </div>
+            <p id="my-id-display"></p>
+        </div>
+    </div>
+
+    <!-- Main Video Interface -->
+    <main id="video-container" class="hidden">
+        <div class="video-grid">
+            <div class="video-wrapper main-video">
+                <video id="remote-video" autoplay playsinline></video>
+                <div class="label">Remote User</div>
+            </div>
+            <div class="video-wrapper local-video">
+                <video id="local-video" autoplay muted playsinline></video>
+                <div class="label">You</div>
+            </div>
+        </div>
+
+        <!-- Chat Sidebar -->
+        <div id="chat-sidebar" class="chat-sidebar hidden">
+            <div class="chat-header">Chat</div>
+            <div id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button id="send-chat-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <button class="control-btn" id="toggle-mic" title="Mute/Unmute">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <button class="control-btn" id="toggle-video" title="Camera On/Off">
+                <i class="fas fa-video"></i>
+            </button>
+            <button class="control-btn" id="share-screen" title="Share Screen">
+                <i class="fas fa-desktop"></i>
+            </button>
+            <button class="control-btn" id="toggle-chat" title="Toggle Chat">
+                <i class="fas fa-comment"></i>
+            </button>
+            <button class="control-btn theme-btn" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="control-btn end-call" id="end-call-btn" title="Leave Call">
+                <i class="fas fa-phone-slash"></i>
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
